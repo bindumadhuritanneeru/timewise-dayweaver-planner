@@ -14,7 +14,113 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          created_at: string
+          daily_availability_minutes: number
+          default_task_duration_minutes: number
+          display_name: string | null
+          id: string
+          notifications_enabled: boolean
+          onboarding_completed: boolean
+          sleep_time: string
+          time_format: string
+          updated_at: string
+          wake_up_time: string
+        }
+        Insert: {
+          created_at?: string
+          daily_availability_minutes?: number
+          default_task_duration_minutes?: number
+          display_name?: string | null
+          id: string
+          notifications_enabled?: boolean
+          onboarding_completed?: boolean
+          sleep_time?: string
+          time_format?: string
+          updated_at?: string
+          wake_up_time?: string
+        }
+        Update: {
+          created_at?: string
+          daily_availability_minutes?: number
+          default_task_duration_minutes?: number
+          display_name?: string | null
+          id?: string
+          notifications_enabled?: boolean
+          onboarding_completed?: boolean
+          sleep_time?: string
+          time_format?: string
+          updated_at?: string
+          wake_up_time?: string
+        }
+        Relationships: []
+      }
+      tasks: {
+        Row: {
+          category: string
+          created_at: string
+          deadline_date: string | null
+          description: string | null
+          end_time: string
+          energy: string
+          id: string
+          notes: string | null
+          priority: string
+          recurrence: string
+          scheduled_date: string
+          start_time: string
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          deadline_date?: string | null
+          description?: string | null
+          end_time: string
+          energy?: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          recurrence?: string
+          scheduled_date: string
+          start_time: string
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          deadline_date?: string | null
+          description?: string | null
+          end_time?: string
+          energy?: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          recurrence?: string
+          scheduled_date?: string
+          start_time?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tasks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
