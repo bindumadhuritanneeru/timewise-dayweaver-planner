@@ -36,9 +36,14 @@ export const updateProfile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => profilePatchSchema.parse(input))
   .handler(async ({ data, context }) => {
+    // Strip undefined keys: exactOptionalPropertyTypes forbids passing
+    // `undefined` into the typed update payload.
+    const patch = Object.fromEntries(
+      Object.entries(data).filter(([, v]) => v !== undefined),
+    );
     const { data: row, error } = await context.supabase
       .from("profiles")
-      .update(data)
+      .update(patch)
       .eq("id", context.userId)
       .select("*")
       .single();

@@ -6,7 +6,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function parseLocalDate(iso: string): Date {
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, (m ?? 1) - 1, d ?? 1);
+  return new Date(y ?? 2024, (m ?? 1) - 1, d ?? 1);
 }
 
 export function toISODate(d: Date): string {
