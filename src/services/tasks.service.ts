@@ -105,9 +105,14 @@ export const updateTask = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data, context }) => {
+    // Strip undefined keys: exactOptionalPropertyTypes forbids passing
+    // `undefined` into the typed update payload.
+    const patch = Object.fromEntries(
+      Object.entries(data.patch).filter(([, v]) => v !== undefined),
+    );
     const { data: row, error } = await context.supabase
       .from("tasks")
-      .update(data.patch)
+      .update(patch)
       .eq("id", data.id)
       .select("*")
       .single();
