@@ -322,16 +322,3 @@ function AuthPage() {
   );
 }
 
-// newPasswordForm is consumed by the password-recovery flow: after following
-// the emailed link Supabase signs the user in, and this page lets them set a
-// password when a recovery session is active. Rendered as part of the reset
-// mode when the link lands back on /auth.
-export default AuthPage;
-
-export function NewPasswordSection() {
-  const newPasswordForm = useForm<z.infer<typeof newPasswordSchema>>({
-    resolver: zodResolver(newPasswordSchema),
-    defaultValues: { password: "", confirmPassword: "" },
-  });
-  return null;
-}
