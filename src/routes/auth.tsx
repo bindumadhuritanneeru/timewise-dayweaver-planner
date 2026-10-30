@@ -7,12 +7,7 @@ import { Clock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  newPasswordSchema,
-  resetRequestSchema,
-  signInSchema,
-  signUpSchema,
-} from "@/lib/schemas";
+import { resetRequestSchema, signInSchema, signUpSchema } from "@/lib/schemas";
 import type { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { consumeNextPath, signInWithSocial } from "@/lib/auth-client";
