@@ -53,23 +53,6 @@ function AuthPage() {
     void navigate({ to: consumeNextPath(), replace: true });
   };
 
-  const signInForm = useForm<z.infer<typeof signInSchema>>({
-    resolver: zodResolver(signInSchema),
-    defaultValues: { email: "", password: "" },
-  });
-  const signUpForm = useForm<z.infer<typeof signUpSchema>>({
-    resolver: zodResolver(signUpSchema),
-    defaultValues: { display_name: "", email: "", password: "" },
-  });
-  const resetForm = useForm<z.infer<typeof resetRequestSchema>>({
-    resolver: zodResolver(resetRequestSchema),
-    defaultValues: { email: "" },
-  });
-  const newPasswordForm = useForm<z.infer<typeof newPasswordSchema>>({
-    resolver: zodResolver(newPasswordSchema),
-    defaultValues: { password: "", confirmPassword: "" },
-  });
-
   const onSignIn = signInForm.handleSubmit(async (values) => {
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword(values);
