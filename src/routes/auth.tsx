@@ -115,18 +115,6 @@ function AuthPage() {
     setResetSent(true);
   });
 
-  const onNewPassword = newPasswordForm.handleSubmit(async (values) => {
-    setBusy(true);
-    const { error } = await supabase.auth.updateUser({ password: values.password });
-    setBusy(false);
-    if (error) {
-      toast.error(error.message);
-      return;
-    }
-    toast.success("Password updated");
-    afterAuth();
-  });
-
   const switchMode = (next: Mode) => {
     setMode(next);
     setResetSent(false);
