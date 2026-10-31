@@ -40,7 +40,7 @@ export const updateProfile = createServerFn({ method: "POST" })
     // `undefined` into the typed update payload.
     const patch = Object.fromEntries(
       Object.entries(data).filter(([, v]) => v !== undefined),
-    );
+    ) as unknown as Database["public"]["Tables"]["profiles"]["Update"];
     const { data: row, error } = await context.supabase
       .from("profiles")
       .update(patch)

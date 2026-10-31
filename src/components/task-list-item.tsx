@@ -3,7 +3,7 @@ import { Check, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { categoryIcon, categoryLabel, categoryClass, PRIORITY_LABELS } from "@/lib/constants";
 import { deadlineStatus, taskIndicator } from "@/lib/scheduling";
-import { formatDuration, formatTime } from "@/lib/datetime";
+import { durationBetween, formatDuration, formatTime } from "@/lib/datetime";
 import type { Task } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -35,10 +35,7 @@ export function TaskListItem({
   const done = task.status === "completed";
   const deadline = deadlineStatus(task, now);
   const Icon = categoryIcon(task.category);
-  const duration = formatDuration(
-    Math.max(0, (Number(task.end_time.slice(0, 2)) * 60 + Number(task.end_time.slice(3))) -
-      (Number(task.start_time.slice(0, 2)) * 60 + Number(task.start_time.slice(3)))),
-  );
+  const duration = formatDuration(Math.max(0, durationBetween(task.start_time, task.end_time)));
 
   return (
     <div
