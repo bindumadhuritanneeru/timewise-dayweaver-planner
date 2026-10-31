@@ -86,7 +86,7 @@ export function TaskFormDialog({
     () =>
       validateSlot(
         {
-          id: task?.id,
+          ...(task?.id ? { id: task.id } : {}),
           scheduled_date: values.scheduled_date,
           start_time: values.start_time,
           end_time: values.end_time,
@@ -291,7 +291,7 @@ function Field({
   children,
 }: {
   label: string;
-  error?: string;
+  error?: string | undefined;
   children: React.ReactNode;
 }) {
   return (
