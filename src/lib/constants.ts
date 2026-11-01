@@ -14,6 +14,9 @@ import {
   TASK_PRIORITIES,
   TASK_RECURRENCE,
   type TaskCategory,
+  type TaskEnergy,
+  type TaskPriority,
+  type TaskRecurrence,
 } from "./types";
 
 export const CATEGORY_OPTIONS: {
@@ -41,20 +44,20 @@ export function categoryClass(value: string): string {
   return TASK_CATEGORIES.includes(value as TaskCategory) ? `cat-${value}` : "cat-other";
 }
 
-export const PRIORITY_LABELS: Record<string, string> = {
+export const PRIORITY_LABELS: Record<TaskPriority, string> = {
   low: "Low",
   medium: "Medium",
   high: "High",
   urgent: "Urgent",
 };
 
-export const ENERGY_LABELS: Record<string, string> = {
+export const ENERGY_LABELS: Record<TaskEnergy, string> = {
   low: "Low energy",
   medium: "Medium energy",
   high: "High energy",
 };
 
-export const RECURRENCE_LABELS: Record<string, string> = {
+export const RECURRENCE_LABELS: Record<TaskRecurrence, string> = {
   none: "Does not repeat",
   daily: "Repeats daily",
   weekly: "Repeats weekly",

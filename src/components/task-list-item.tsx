@@ -1,5 +1,5 @@
 // One task row, shared by the dashboard, planner, and tasks screens.
-import { Check, Pencil, Trash2 } from "lucide-react";
+import { Check, Clock4, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { categoryIcon, categoryLabel, categoryClass, PRIORITY_LABELS } from "@/lib/constants";
 import { deadlineStatus, taskIndicator } from "@/lib/scheduling";
@@ -14,7 +14,10 @@ export interface TaskListItemProps {
   busy?: boolean;
   onToggleStatus: (task: Task) => void;
   onEdit: (task: Task) => void;
+  onPostpone?: ((task: Task) => void) | undefined;
   onDelete: (task: Task) => void;
+  /** When set, tapping the title opens the task's full details. */
+  onOpenDetails?: ((task: Task) => void) | undefined;
 }
 
 const INDICATOR_TEXT: Record<string, string> = {
@@ -29,7 +32,9 @@ export function TaskListItem({
   busy,
   onToggleStatus,
   onEdit,
+  onPostpone,
   onDelete,
+  onOpenDetails,
 }: TaskListItemProps) {
   const indicator = taskIndicator(task, now);
   const done = task.status === "completed";
@@ -61,9 +66,19 @@ export function TaskListItem({
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <p className={cn("truncate text-sm font-semibold", done && "line-through")}>
-            {task.title}
-          </p>
+          {onOpenDetails ? (
+            <button
+              type="button"
+              onClick={() => onOpenDetails(task)}
+              className="min-w-0 truncate text-left text-sm font-semibold hover:underline hover:underline-offset-2"
+            >
+              <span className={cn(done && "line-through")}>{task.title}</span>
+            </button>
+          ) : (
+            <p className={cn("truncate text-sm font-semibold", done && "line-through")}>
+              {task.title}
+            </p>
+          )}
           <span className={cn("cat-chip", categoryClass(task.category))}>
             <Icon className="size-3" />
             {categoryLabel(task.category)}
@@ -103,6 +118,17 @@ export function TaskListItem({
       </div>
 
       <div className="flex shrink-0 gap-1">
+        {onPostpone && (
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={`Postpone ${task.title}`}
+            onClick={() => onPostpone(task)}
+            className="size-8 text-muted-foreground"
+          >
+            <Clock4 className="size-4" />
+          </Button>
+        )}
         <Button
           variant="ghost"
           size="icon"

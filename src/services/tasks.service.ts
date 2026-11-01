@@ -5,6 +5,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 import { DATE_RE, TIME_RE, taskFormSchema } from "@/lib/schemas";
 import {
   TASK_CATEGORIES,
@@ -14,6 +15,13 @@ import {
   TASK_STATUSES,
   type Task,
 } from "@/lib/types";
+
+// Postgres `time` serializes as "HH:mm:ss"; the app speaks "HH:mm" everywhere.
+const normTime = (t: string) => (t.length > 5 ? t.slice(0, 5) : t);
+
+function normalizeTask(row: Task): Task {
+  return { ...row, start_time: normTime(row.start_time), end_time: normTime(row.end_time) };
+}
 
 const rangeInput = z.object({
   from: z.string().regex(DATE_RE, "Invalid start date"),
@@ -32,7 +40,7 @@ export const listTasksInRange = createServerFn({ method: "GET" })
       .order("scheduled_date", { ascending: true })
       .order("start_time", { ascending: true });
     if (error) throw new Error(error.message);
-    return rows as unknown as Task[];
+    return (rows as unknown as Task[]).map(normalizeTask);
   });
 
 export const getTask = createServerFn({ method: "GET" })
@@ -45,7 +53,7 @@ export const getTask = createServerFn({ method: "GET" })
       .eq("id", data.id)
       .maybeSingle();
     if (error) throw new Error(error.message);
-    return (row ?? null) as unknown as Task | null;
+    return row ? normalizeTask(row as unknown as Task) : null;
   });
 
 export const createTask = createServerFn({ method: "POST" })
@@ -71,7 +79,7 @@ export const createTask = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (error) throw new Error(error.message);
-    return row as unknown as Task;
+    return normalizeTask(row as unknown as Task);
   });
 
 const taskPatchSchema = z
@@ -117,7 +125,7 @@ export const updateTask = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (error) throw new Error(error.message);
-    return row as unknown as Task;
+    return normalizeTask(row as unknown as Task);
   });
 
 export const deleteTask = createServerFn({ method: "POST" })

@@ -70,7 +70,7 @@ export interface SlotValidation {
 export function validateSlot(
   candidate: SlotCandidate,
   existing: Task[],
-  opts?: { wakeUpTime?: string; sleepTime?: string },
+  opts?: { wakeUpTime?: string | undefined; sleepTime?: string | undefined },
 ): SlotValidation {
   const errors: string[] = [];
   const s = minutesFromTime(candidate.start_time);

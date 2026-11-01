@@ -4,11 +4,13 @@
 import { createFileRoute, Outlet, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import {
+  BarChart3,
   CalendarClock,
   Clock,
   ListChecks,
   Settings,
   Sparkles,
+  Users,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { storeNextPath } from "@/lib/auth-client";
@@ -31,7 +33,9 @@ const NAV_ITEMS = [
   { to: "/home", label: "Home", icon: Sparkles },
   { to: "/planner", label: "Planner", icon: CalendarClock },
   { to: "/tasks", label: "Tasks", icon: ListChecks },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/insights", label: "Insights", icon: BarChart3 },
+  { to: "/shared", label: "Shared", icon: Users },
+  { to: "/settings", label: "Profile", icon: Settings },
 ] as const;
 
 function AppShell() {
@@ -80,7 +84,7 @@ function AppShell() {
                 onClick={() => void navigate({ to })}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-w-16 flex-col items-center gap-0.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold transition-colors",
+                  "flex min-w-12 flex-col items-center gap-0.5 rounded-lg px-1.5 py-1.5 text-[10px] font-semibold transition-colors",
                   active
                     ? "text-primary"
                     : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
