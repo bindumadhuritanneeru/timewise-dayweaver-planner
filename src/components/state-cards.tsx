@@ -37,7 +37,7 @@ export function EmptyCard({
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   body: string;
-  action?: ReactNode;
+  action?: ReactNode | undefined;
 }) {
   return (
     <div className="card-surface p-8 text-center">

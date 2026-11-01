@@ -1,7 +1,7 @@
 // Dashboard: today's plan, live completion stats, next task, quick actions.
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { CalendarPlus, Plus, RotateCcw } from "lucide-react";
+import { CalendarPlus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";

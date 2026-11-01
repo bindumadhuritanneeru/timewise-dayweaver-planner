@@ -10,7 +10,7 @@ import { EmptyCard, ErrorCard, LoadingList } from "@/components/state-cards";
 import { useProfile } from "@/hooks/use-profile";
 import { useTasksRange, useUpdateTask } from "@/hooks/use-tasks";
 import { isOverdue, sortTasks } from "@/lib/scheduling";
-import { formatDayLabel, formatShortDate, todayISO } from "@/lib/datetime";
+import { formatDayLabel, formatShortDate, todayISO, addDaysISO } from "@/lib/datetime";
 import type { Task } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -42,8 +42,8 @@ function TasksPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const { data: profile } = useProfile();
   const { data: tasks, isLoading, isError, refetch } = useTasksRange(
-    addDays(today, -BACK_DAYS),
-    addDays(today, FORWARD_DAYS),
+    addDaysISO(today, -BACK_DAYS),
+    addDaysISO(today, FORWARD_DAYS),
   );
   const updateTask = useUpdateTask();
   const dialogs = useTaskDialogs();
@@ -157,8 +157,3 @@ function TasksPage() {
   );
 }
 
-function addDays(iso: string, days: number): string {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
-}
