@@ -49,6 +49,12 @@ export interface TaskDetailsDialogProps {
   onDelete: (task: Task) => void;
 }
 
+/** Chip key for a task's live status; derived tasks (pending) resolve to
+ * their time-based indicator. */
+function statusKey(task: Task): TaskIndicator | "cancelled" {
+  return task.status === "cancelled" ? "cancelled" : taskIndicator(task);
+}
+
 export function TaskDetailsDialog({
   task,
   onOpenChange,
@@ -95,8 +101,8 @@ export function TaskDetailsDialog({
                   {Icon && <Icon className="size-3" />}
                   {categoryLabel(task.category)}
                 </span>
-                <span className={cn("cat-chip", STATUS_CLASS[task.status])}>
-                  {STATUS_LABEL[task.status]}
+                <span className={cn("cat-chip", STATUS_CLASS[statusKey(task)])}>
+                  {STATUS_LABEL[statusKey(task)]}
                 </span>
               </div>
 
