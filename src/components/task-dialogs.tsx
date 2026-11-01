@@ -12,6 +12,7 @@ import type { Profile, Task } from "@/lib/types";
 
 export interface TaskDialogsState {
   formOpen: boolean;
+  setFormOpen: (open: boolean) => void;
   editing: Task | null;
   defaults: Partial<TaskFormValues> | undefined;
   details: Task | null;
@@ -34,6 +35,7 @@ export function useTaskDialogs(): TaskDialogsState {
 
   return {
     formOpen,
+    setFormOpen,
     editing,
     defaults,
     details,
@@ -52,19 +54,15 @@ export function useTaskDialogs(): TaskDialogsState {
     setDetails,
     setPostponing,
     setDeleting,
-    // The form dialog owns its own open flag.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  } as TaskDialogsState;
+  };
 }
 
-// `setFormOpen` is only used inside TaskDialogs below, so it is returned
-// separately to keep the hook's public shape stable.
 export function TaskDialogs({
   state,
   existingTasks,
   profile,
 }: {
-  state: ReturnType<typeof useTaskDialogs> & { setFormOpen: (open: boolean) => void };
+  state: TaskDialogsState;
   existingTasks: Task[];
   profile: Profile | null;
 }) {
