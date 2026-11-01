@@ -2,8 +2,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 import { TIME_RE } from "@/lib/schemas";
 import type { Profile } from "@/lib/types";
+
+// Postgres `time` serializes as "HH:mm:ss"; the app speaks "HH:mm" everywhere.
+const normTime = (t: string) => (t.length > 5 ? t.slice(0, 5) : t);
+
+function normalizeProfile(row: Profile): Profile {
+  return { ...row, wake_up_time: normTime(row.wake_up_time), sleep_time: normTime(row.sleep_time) };
+}
 
 const profilePatchSchema = z
   .object({
@@ -29,7 +37,7 @@ export const getProfile = createServerFn({ method: "GET" })
       .eq("id", context.userId)
       .maybeSingle();
     if (error) throw new Error(error.message);
-    return (data ?? null) as unknown as Profile | null;
+    return data ? normalizeProfile(data as unknown as Profile) : null;
   });
 
 export const updateProfile = createServerFn({ method: "POST" })
@@ -48,5 +56,5 @@ export const updateProfile = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (error) throw new Error(error.message);
-    return row as unknown as Profile;
+    return normalizeProfile(row as unknown as Profile);
   });
