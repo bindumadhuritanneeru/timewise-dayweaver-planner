@@ -111,6 +111,7 @@ function AuthPage() {
   });
 
   const switchMode = (next: Mode) => {
+    console.log("[auth-debug] switchMode ->", next);
     setMode(next);
     setResetSent(false);
   };
