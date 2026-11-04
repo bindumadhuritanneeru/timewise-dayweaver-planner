@@ -1,12 +1,13 @@
 // Dashboard: today's plan, live completion stats, next task, quick actions.
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { CalendarPlus, Plus } from "lucide-react";
+import { CalendarPlus, Plus, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { TaskListItem } from "@/components/task-list-item";
 import { TaskDialogs, useTaskDialogs } from "@/components/task-dialogs";
+import { RoutineDialog } from "@/components/routine-dialog";
 import { EmptyCard, ErrorCard, LoadingList } from "@/components/state-cards";
 import { useProfile } from "@/hooks/use-profile";
 import { useTasksRange, useUpdateTask } from "@/hooks/use-tasks";
