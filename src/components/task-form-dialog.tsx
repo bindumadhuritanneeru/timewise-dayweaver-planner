@@ -160,15 +160,15 @@ export function TaskFormDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="task-date">Date</Label>
               <Input id="task-date" type="date" {...form.register("scheduled_date")} />
               {err.scheduled_date && (
                 <p className="text-xs text-destructive">{err.scheduled_date.message}</p>
               )}
             </div>
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="task-deadline">Deadline (optional)</Label>
               <Input id="task-deadline" type="date" {...form.register("deadline_date")} />
               {err.deadline_date && (
@@ -177,15 +177,15 @@ export function TaskFormDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="task-start">Start</Label>
               <Input id="task-start" type="time" {...form.register("start_time")} />
               {err.start_time && (
                 <p className="text-xs text-destructive">{err.start_time.message}</p>
               )}
             </div>
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <Label htmlFor="task-end">End</Label>
               <Input id="task-end" type="time" {...form.register("end_time")} />
               {err.end_time && <p className="text-xs text-destructive">{err.end_time.message}</p>}
