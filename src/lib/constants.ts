@@ -57,6 +57,13 @@ export const ENERGY_LABELS: Record<TaskEnergy, string> = {
   high: "High energy",
 };
 
+/** Short energy labels for tight form layouts; full labels elsewhere. */
+export const ENERGY_TRIGGER_LABELS: Record<TaskEnergy, string> = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+};
+
 export const RECURRENCE_LABELS: Record<TaskRecurrence, string> = {
   none: "Does not repeat",
   daily: "Repeats daily",

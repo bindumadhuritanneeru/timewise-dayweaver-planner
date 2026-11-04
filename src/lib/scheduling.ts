@@ -152,6 +152,45 @@ function taskEndIsAfter(t: Task, now: Date): boolean {
   return minutesFromTime(t.end_time) > now.getHours() * 60 + now.getMinutes();
 }
 
+export interface DailyCapacity {
+  /** Total waking window (wake-up → sleep), minutes. */
+  windowMinutes: number;
+  /** Non-cancelled scheduled time on the day, minutes. */
+  plannedMinutes: number;
+  /** The user's daily availability budget, minutes. */
+  availabilityMinutes: number;
+  /** Availability budget left after what is already planned. */
+  remainingMinutes: number;
+  /** True when planned time exceeds the availability budget. */
+  overCapacity: boolean;
+}
+
+/** Distinguishes the user's availability budget from the total waking
+ * window: a 16-hour day can still carry an 8-hour task budget. */
+export function dailyCapacity(
+  tasks: Task[],
+  opts: { wakeUpTime: string; sleepTime: string; availabilityMinutes: number },
+): DailyCapacity {
+  const wake = minutesFromTime(opts.wakeUpTime);
+  let sleep = minutesFromTime(opts.sleepTime);
+  if (sleep <= wake) sleep += 1440;
+  const plannedMinutes = tasks
+    .filter((t) => t.status !== "cancelled")
+    .reduce(
+      (sum, t) =>
+        sum + Math.max(0, minutesFromTime(t.end_time) - minutesFromTime(t.start_time)),
+      0,
+    );
+  const availabilityMinutes = Math.max(0, Math.round(opts.availabilityMinutes));
+  return {
+    windowMinutes: sleep - wake,
+    plannedMinutes,
+    availabilityMinutes,
+    remainingMinutes: Math.max(0, availabilityMinutes - plannedMinutes),
+    overCapacity: plannedMinutes > availabilityMinutes,
+  };
+}
+
 export interface CompletionStats {
   total: number; // non-cancelled
   completed: number;
