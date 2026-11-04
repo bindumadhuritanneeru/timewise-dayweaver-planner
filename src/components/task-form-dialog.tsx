@@ -192,13 +192,15 @@ export function TaskFormDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          {/* Priority + Energy share a row; Repeats wraps below on narrow
+              screens so no dropdown value is ever clipped. */}
+          <div className="grid grid-cols-2 gap-3 min-[480px]:grid-cols-3">
             <Field label="Priority" error={err.priority?.message}>
               <Select
                 value={values.priority}
                 onValueChange={(v) => form.setValue("priority", v as TaskFormValues["priority"], { shouldValidate: true })}
               >
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger className="w-full min-w-0"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {ALL_PRIORITIES.map((p) => (
                     <SelectItem key={p} value={p}>{PRIORITY_LABELS[p]}</SelectItem>
@@ -211,20 +213,20 @@ export function TaskFormDialog({
                 value={values.energy}
                 onValueChange={(v) => form.setValue("energy", v as TaskFormValues["energy"], { shouldValidate: true })}
               >
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger className="w-full min-w-0"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {ALL_ENERGY.map((e) => (
-                    <SelectItem key={e} value={e}>{ENERGY_LABELS[e]}</SelectItem>
+                    <SelectItem key={e} value={e}>{ENERGY_TRIGGER_LABELS[e]}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </Field>
-            <Field label="Repeats" error={err.recurrence?.message}>
+            <Field label="Repeats" error={err.recurrence?.message} className="col-span-2 min-[480px]:col-span-1">
               <Select
                 value={values.recurrence}
                 onValueChange={(v) => form.setValue("recurrence", v as TaskFormValues["recurrence"], { shouldValidate: true })}
               >
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger className="w-full min-w-0"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {ALL_RECURRENCE.map((r) => (
                     <SelectItem key={r} value={r}>{RECURRENCE_LABELS[r]}</SelectItem>
@@ -288,14 +290,16 @@ export function TaskFormDialog({
 function Field({
   label,
   error,
+  className,
   children,
 }: {
   label: string;
   error?: string | undefined;
+  className?: string | undefined;
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
+    <div className={cn("min-w-0 space-y-1.5", className)}>
       <Label>{label}</Label>
       {children}
       {error && <p className="text-xs text-destructive">{error}</p>}
