@@ -40,6 +40,7 @@ function HomePage() {
   const updateTask = useUpdateTask();
   const dialogs = useTaskDialogs();
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [routineOpen, setRoutineOpen] = useState(false);
 
   const list = sortTasks(tasks ?? []);
   const stats = computeStats(tasks ?? [], now);
@@ -114,9 +115,14 @@ function HomePage() {
             title="No plans for today yet"
             body="Add your first task and TimeWise will keep the day in order — conflicts included."
             action={
-              <Button onClick={() => dialogs.openCreate({ scheduled_date: today })}>
-                Add a task
-              </Button>
+              <div className="flex flex-col gap-2 min-[380px]:flex-row">
+                <Button onClick={() => dialogs.openCreate({ scheduled_date: today })}>
+                  Add a task
+                </Button>
+                <Button variant="outline" onClick={() => setRoutineOpen(true)}>
+                  <Wand2 className="size-4" /> Set up a daily routine
+                </Button>
+              </div>
             }
           />
         )}
@@ -147,6 +153,13 @@ function HomePage() {
       </button>
 
       <TaskDialogs state={dialogs} existingTasks={tasks ?? []} profile={profile ?? null} />
+      <RoutineDialog
+        open={routineOpen}
+        onOpenChange={setRoutineOpen}
+        profile={profile ?? null}
+        existingTasks={tasks ?? []}
+        date={today}
+      />
     </div>
   );
 }

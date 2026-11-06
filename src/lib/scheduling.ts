@@ -137,6 +137,10 @@ export function freeIntervals(
 
   const free: Interval[] = [];
   let cursor = wake;
+  if (date === todayISO() && opts.now) {
+    const nowMinutes = opts.now.getHours() * 60 + opts.now.getMinutes();
+    cursor = Math.min(sleep, Math.max(wake, nowMinutes));
+  }
   for (const iv of mergeIntervals(busy)) {
     if (iv.start > cursor) free.push({ start: cursor, end: iv.start });
     cursor = Math.max(cursor, iv.end);

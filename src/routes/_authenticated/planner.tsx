@@ -10,7 +10,15 @@ import { TaskDialogs, useTaskDialogs } from "@/components/task-dialogs";
 import { ErrorCard, LoadingList } from "@/components/state-cards";
 import { useProfile } from "@/hooks/use-profile";
 import { useTasksRange, useUpdateTask } from "@/hooks/use-tasks";
-import { computeStats, freeIntervals, sortTasks, taskIndicator, type TaskIndicator } from "@/lib/scheduling";
+import {
+  computeStats,
+  dailyCapacity,
+  freeIntervals,
+  sortTasks,
+  taskIndicator,
+  type DailyCapacity,
+  type TaskIndicator,
+} from "@/lib/scheduling";
 import {
   addDaysISO,
   formatDayLabel,
@@ -56,6 +64,13 @@ function PlannerPage() {
   const list = sortTasks(tasks ?? []);
   const dayTasks = list.filter((t) => t.scheduled_date === anchor);
   const timeFormat = profile?.time_format ?? "12h";
+  const capacity = profile
+    ? dailyCapacity(dayTasks, {
+        wakeUpTime: profile.wake_up_time,
+        sleepTime: profile.sleep_time,
+        availabilityMinutes: profile.daily_availability_minutes,
+      })
+    : null;
 
   const free = profile
     ? freeIntervals(anchor, list, {
@@ -103,6 +118,7 @@ function PlannerPage() {
           setAnchor={setAnchor}
           dayTasks={dayTasks}
           free={free}
+          capacity={capacity}
           timeFormat={timeFormat}
           defaultDuration={profile?.default_task_duration_minutes ?? 30}
           isLoading={isLoading}
@@ -136,6 +152,7 @@ function DayView({
   setAnchor,
   dayTasks,
   free,
+  capacity,
   timeFormat,
   defaultDuration,
   isLoading,
@@ -149,6 +166,7 @@ function DayView({
   setAnchor: (date: string) => void;
   dayTasks: Task[];
   free: { start: number; end: number }[];
+  capacity: DailyCapacity | null;
   timeFormat: "12h" | "24h";
   defaultDuration: number;
   isLoading: boolean;
@@ -191,9 +209,33 @@ function DayView({
         </div>
       )}
 
+      {capacity && (
+        <section className="card-surface p-4" aria-label="Daily capacity">
+          <h2 className="text-sm font-bold">Daily capacity</h2>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="min-w-0 border-r border-border pr-3">
+              <p className="text-xs text-muted-foreground">Waking window</p>
+              <p className="mt-1 text-base font-bold">{formatDuration(capacity.windowMinutes)}</p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-muted-foreground">Planning budget</p>
+              <p className="mt-1 text-base font-bold">{formatDuration(capacity.availabilityMinutes)}</p>
+            </div>
+          </div>
+          <p className={cn("mt-3 text-xs", capacity.overCapacity ? "text-destructive" : "text-muted-foreground")}>
+            {capacity.overCapacity
+              ? `${formatDuration(capacity.plannedMinutes - capacity.availabilityMinutes)} over budget · ${formatDuration(capacity.plannedMinutes)} planned`
+              : `${formatDuration(capacity.plannedMinutes)} planned · ${formatDuration(capacity.remainingMinutes)} planning time left`}
+          </p>
+        </section>
+      )}
+
       {free.length > 0 && (
         <section className="card-surface p-4">
-          <p className="text-sm font-bold">Free time</p>
+          <p className="text-sm font-bold">Open gaps</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Unscheduled time within waking hours; elapsed time is excluded for today.
+          </p>
           <ul className="mt-2 space-y-2">
             {free.map((iv) => (
               <li key={`${iv.start}-${iv.end}`} className="flex items-center justify-between gap-2">
