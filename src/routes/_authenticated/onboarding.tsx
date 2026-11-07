@@ -21,6 +21,10 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
     meta: [
       { title: "Welcome · TimeWise AI" },
       { name: "description", content: "Set up your daily rhythm." },
+      { property: "og:title", content: "Welcome · TimeWise AI" },
+      { property: "og:description", content: "Set up your daily rhythm." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: OnboardingPage,

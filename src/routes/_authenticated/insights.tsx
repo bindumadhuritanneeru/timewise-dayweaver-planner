@@ -9,6 +9,10 @@ export const Route = createFileRoute("/_authenticated/insights")({
     meta: [
       { title: "Insights · TimeWise AI" },
       { name: "description", content: "Progress insights are coming in a later phase." },
+      { property: "og:title", content: "Insights · TimeWise AI" },
+      { property: "og:description", content: "Progress insights are coming in a later phase." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

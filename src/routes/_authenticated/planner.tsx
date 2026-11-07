@@ -46,6 +46,10 @@ export const Route = createFileRoute("/_authenticated/planner")({
     meta: [
       { title: "Planner · TimeWise AI" },
       { name: "description", content: "Day and week view of your schedule." },
+      { property: "og:title", content: "Planner · TimeWise AI" },
+      { property: "og:description", content: "Day and week view of your schedule." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PlannerPage,

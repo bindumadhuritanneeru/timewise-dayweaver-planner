@@ -41,6 +41,10 @@ export const Route = createFileRoute("/_authenticated/settings")({
     meta: [
       { title: "Profile & settings · TimeWise AI" },
       { name: "description", content: "Your preferences, daily rhythm, and account." },
+      { property: "og:title", content: "Profile & settings · TimeWise AI" },
+      { property: "og:description", content: "Your preferences, daily rhythm, and account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SettingsPage,

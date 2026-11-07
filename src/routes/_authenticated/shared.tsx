@@ -8,6 +8,10 @@ export const Route = createFileRoute("/_authenticated/shared")({
     meta: [
       { title: "Shared · TimeWise AI" },
       { name: "description", content: "Shared reminders and group tasks are coming in a later phase." },
+      { property: "og:title", content: "Shared · TimeWise AI" },
+      { property: "og:description", content: "Shared reminders and group tasks are coming in a later phase." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

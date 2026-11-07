@@ -31,6 +31,10 @@ export const Route = createFileRoute("/_authenticated/tasks")({
     meta: [
       { title: "Tasks · TimeWise AI" },
       { name: "description", content: "All your tasks in one list, grouped by day." },
+      { property: "og:title", content: "Tasks · TimeWise AI" },
+      { property: "og:description", content: "All your tasks in one list, grouped by day." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TasksPage,

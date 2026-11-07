@@ -27,6 +27,10 @@ export const Route = createFileRoute("/_authenticated/home")({
     meta: [
       { title: "Today · TimeWise AI" },
       { name: "description", content: "Your daily plan, progress, and next task." },
+      { property: "og:title", content: "Today · TimeWise AI" },
+      { property: "og:description", content: "Your daily plan, progress, and next task." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HomePage,

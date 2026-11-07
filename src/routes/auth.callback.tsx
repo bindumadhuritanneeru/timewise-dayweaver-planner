@@ -6,7 +6,16 @@ import { consumeNextPath } from "@/lib/auth-client";
 import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/auth/callback")({
-  head: () => ({ meta: [{ title: "Signing in… — TimeWise AI" }] }),
+  head: () => ({
+    meta: [
+      { title: "Signing in… — TimeWise AI" },
+      { name: "description", content: "Complete your secure sign-in to TimeWise AI." },
+      { property: "og:title", content: "Signing in… — TimeWise AI" },
+      { property: "og:description", content: "Complete your secure sign-in to TimeWise AI." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: AuthCallback,
 });
 
