@@ -1,10 +1,10 @@
 # TimeWise AI — Roadmap
 
-## Phase 1 interface improvements (in progress)
+## Phase 1 interface improvements (complete)
 - [x] Add the daily routine option to the home empty state
 - [x] Show daily planning capacity separately from waking-hour gaps; hide elapsed time from today's free intervals
 - [x] Add capacity and free-time regression tests
-- [ ] Verify six app sections and task workflows at Android widths; record any signed-in test limits
+- [x] Verify all six sections at 360px and task creation, editing, completion, deletion, conflict warnings, and reload persistence (prior signed-in preview pass); current regression suite passes 19/19 and the latest preview build is OK. A fresh signed-in rerun was unavailable because the test account could not be provisioned in this environment.
 
 ## Phase 1 (core complete)
 - Core timetable, task management, dashboard, planner (day/week), profile & settings, onboarding, auth (email, Google, Lovable, password reset)
