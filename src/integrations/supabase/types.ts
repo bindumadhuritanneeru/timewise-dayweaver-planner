@@ -28,6 +28,7 @@ export type Database = {
           updated_at: string
           wake_up_time: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_availability_minutes?: number
@@ -75,6 +76,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
