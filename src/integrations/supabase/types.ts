@@ -14,6 +14,119 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_user_connections: {
+        Row: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          connection_key_ciphertext?: string
+          connector_id?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      google_calendar_event_links: {
+        Row: {
+          calendar_id: string
+          created_at: string
+          google_event_id: string
+          id: string
+          is_all_day: boolean
+          last_google_updated_at: string | null
+          last_timewise_updated_at: string | null
+          origin: string
+          sync_status: string
+          task_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          calendar_id?: string
+          created_at?: string
+          google_event_id: string
+          id?: string
+          is_all_day?: boolean
+          last_google_updated_at?: string | null
+          last_timewise_updated_at?: string | null
+          origin: string
+          sync_status?: string
+          task_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          calendar_id?: string
+          created_at?: string
+          google_event_id?: string
+          id?: string
+          is_all_day?: boolean
+          last_google_updated_at?: string | null
+          last_timewise_updated_at?: string | null
+          origin?: string
+          sync_status?: string
+          task_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      google_calendar_sync_state: {
+        Row: {
+          calendar_id: string
+          created_at: string
+          last_synced_at: string | null
+          sync_token: string | null
+          timezone: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          calendar_id?: string
+          created_at?: string
+          last_synced_at?: string | null
+          sync_token?: string | null
+          timezone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          calendar_id?: string
+          created_at?: string
+          last_synced_at?: string | null
+          sync_token?: string | null
+          timezone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "google_calendar_sync_state_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
