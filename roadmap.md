@@ -18,3 +18,7 @@
 4. Shared reminders & groups (Shared screen placeholder ready)
 5. Night-before preparation and energy-based scheduling
 6. Voice-to-task input and AI routine coach (needs AI provider decision, Lovable AI Gateway recommended)
+
+## Current follow-ups
+- [x] Verify the existing Google sign-in setup and answer configuration questions without changing auth or database settings.
+- [ ] Complete two-way Google Calendar sync after a workspace admin configures a Google OAuth client; deleting a TimeWise task removes only its link, leaving the Google event untouched.
