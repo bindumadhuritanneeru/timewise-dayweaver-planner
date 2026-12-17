@@ -93,29 +93,38 @@ export type Database = {
           calendar_id: string
           created_at: string
           last_synced_at: string | null
+          reconnect_required: boolean
           sync_token: string | null
           timezone: string | null
           updated_at: string
           user_id: string
+          window_end: string | null
+          window_start: string | null
         }
         ComputedFields: never
         Insert: {
           calendar_id?: string
           created_at?: string
           last_synced_at?: string | null
+          reconnect_required?: boolean
           sync_token?: string | null
           timezone?: string | null
           updated_at?: string
           user_id: string
+          window_end?: string | null
+          window_start?: string | null
         }
         Update: {
           calendar_id?: string
           created_at?: string
           last_synced_at?: string | null
+          reconnect_required?: boolean
           sync_token?: string | null
           timezone?: string | null
           updated_at?: string
           user_id?: string
+          window_end?: string | null
+          window_start?: string | null
         }
         Relationships: [
           {
